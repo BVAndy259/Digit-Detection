@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconocimiento de Dígitos - ML Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Reconocimiento de Dígitos</h1>
+            <p>Proyecto Final - Machine Learning y Deep Learning</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="manuscript">Dibujar Dígito</button>
+            <button class="tab-button" data-tab="inference">Subir Imagen</button>
+            <button class="tab-button" data-tab="segmentation">Detección en Tiempo Real</button>
+        </div>
+
+        <!-- Manuscript (Dibujar) -->
+        <div class="tab-content active" id="manuscript">
+            <div class="section">
+                <h2>Dibuja un Dígito</h2>
+                <p>Usa el mouse para dibujar un dígito del 0 al 9</p>
+                
+                <div class="canvas-container">
+                    <canvas id="drawCanvas" width="280" height="280"></canvas>
+                </div>
+                
+                <div class="button-group">
+                    <button id="clearBtn" class="btn btn-secondary">Limpiar</button>
+                    <button id="classifyDrawBtn" class="btn btn-primary">Clasificar</button>
+                </div>
+                
+                <div id="drawResult" class="result-box"></div>
+                
+                <div id="drawProbabilities" class="probabilities"></div>
+            </div>
+        </div>
+
+        <!-- Inference (Subir imagen) -->
+        <div class="tab-content" id="inference">
+            <div class="section">
+                <h2>Clasificar Imagen</h2>
+                <p>Sube una imagen de un dígito (preferiblemente 28x28 píxeles, fondo blanco)</p>
+                
+                <div class="upload-container">
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    <button id="uploadBtn" class="btn btn-primary">Seleccionar Imagen</button>
+                    <div id="previewContainer" style="display: none;">
+                        <img id="imagePreview" alt="Preview">
+                    </div>
+                </div>
+                
+                <button id="classifyImageBtn" class="btn btn-success" style="display: none;">Clasificar Imagen</button>
+                
+                <div id="inferenceResult" class="result-box"></div>
+                
+                <div id="inferenceProbabilities" class="probabilities"></div>
+            </div>
+        </div>
+
+        <!-- Segmentation (Tiempo real) -->
+        <div class="tab-content" id="segmentation">
+            <div class="section">
+                <h2>Detección en Tiempo Real</h2>
+                <p>Muestra dígitos escritos en papel a la cámara</p>
+                
+                <div class="video-container">
+                    <img id="videoFeed" src="" alt="Feed de cámara" style="display: none;">
+                    <div id="videoPlaceholder" class="video-placeholder">
+                        <p>La cámara no está activa</p>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="startCameraBtn" class="btn btn-success">Iniciar Cámara</button>
+                    <button id="stopCameraBtn" class="btn btn-danger" style="display: none;">Detener Cámara</button>
+                </div>
+                
+                <div id="segmentationResult" class="result-box"></div>
+                
+                <div id="detectionsList" class="detections-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
