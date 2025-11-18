@@ -34,7 +34,7 @@ Para generar estos modelos, ejecuta el notebook:
 
 ```bash
 cd notebooks
-jupyter notebook Andy_Barreda.ipynb
+jupyter notebook train_digits.ipynb
 ```
 
 O desde VS Code, abre y ejecuta todas las celdas del notebook.
