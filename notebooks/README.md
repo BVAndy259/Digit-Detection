@@ -50,7 +50,7 @@ Notebook principal del proyecto que incluye:
 
 ### Con Jupyter Notebook
 ```bash
-jupyter notebook Andy_Barreda.ipynb
+jupyter notebook train_digits.ipynb
 ```
 
 ### Con VS Code
